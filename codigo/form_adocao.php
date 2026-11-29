@@ -1,3 +1,25 @@
+<?php
+require_once "conexao.php";
+$pesquisa = "";
+
+if (isset($_GET['pesquisa'])) {
+    $pesquisa = $_GET['pesquisa'];
+ }
+
+ $pesquisa = "%" . $pesquisa . "%";
+
+ $sql = "SELECT * FROM animal WHERE (nome LIKE ? OR especie LIKE ? OR raca LIKE ? OR idade LIKE ? OR sexo LIKE ? OR porte LIKE ? )  
+        AND NOT EXISTS (
+            SELECT * FROM adocao
+            WHERE adocao.animal_idanimal = animal.idanimal
+        )";
+
+ $comando = mysqli_prepare($conexao, $sql);
+ mysqli_stmt_bind_param($comando,"ssssss",$pesquisa,$pesquisa,$pesquisa,$pesquisa,$pesquisa,$pesquisa);
+ mysqli_stmt_execute($comando);
+ $animais = mysqli_stmt_get_result($comando);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,30 +28,48 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="salvar_doacao.php" method="post">
+   <h1>Escolher animal</h1>
 
-        <select name="animal">
+   <form action="form_adocao.php" method="get">
+
+    <p>Pesquisar animais </p>
+     <input type="text" name="pesquisa">
+
+     <input type="submit" value="pesquisar">
+   </form>
+
+    <br>
+
+    <form action="salvar_adocao.php" method="post">
+
+    <p>Animais disponíveis:</p>
+        <select name="animais">
             <?php
-            require_once "conexao.php";
 
-            $sql = "SELECT * FROM tb_turma";
+           if (mysqli_num_rows($animais) > 0){
+            
+           
+               while ($animal = mysqli_fetch_array($animais)){
+                  $animal_id = $animal['idanimal'];
+                  $nome_id = $animal['nome'];
+                  $especie_id = $animal ['especie'];
+                  $raca_id = $animal ['raca'];
+                  $idade_id = $animal ['idade'];
+                  $sexo_id = $animal ['sexo'];
+                  $porte_id = $animal ['porte'];
 
-            $comando = mysqli_prepare($conexao, $sql);
-            mysqli_stmt_execute($comando);
-            $turmas = mysqli_stmt_get_result($comando);
-
-            while ($turma = mysqli_fetch_array($turmas)) {
-                $turma_id = $turma['idturma'];
-                $turma_nome = $turma['nome'];
-
-                echo "<option value='$turma_id'>$turma_nome</option>";
-            }
+                echo "<option value='$animal_id'>";
+                echo "$nome_id - $especie_id - $raca_id - $idade_id - $sexo_id $porte_id";
+                echo"</option>";
+              }
+             }else{
+                echo "<p> Nenhum animal disponível </p> ";
+             }
             ?>
-        </select> <br><br>
-
-
-
+        </select>
+        
+        <br><br>
+        <input type="submit" value="registrar cadastro">
 
     </form>
 </body>
-</html>

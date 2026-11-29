@@ -9,7 +9,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="salvar_tutor.php" method="post">
+    <form action="salvar_tutor.php" method="post" enctype="multipart/form-data">
         Nome: <br>
         <input type="text" name="nome"> <br><br>
 

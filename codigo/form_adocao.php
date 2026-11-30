@@ -1,5 +1,6 @@
 <?php
 require_once "conexao.php";
+require_once "verificar_sessao.php";
 $pesquisa = "";
 
 if (isset($_GET['pesquisa'])) {

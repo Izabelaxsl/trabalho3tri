@@ -70,7 +70,8 @@ if (isset($_GET['pesquisa'])) {
         </select>
         
         <br><br>
-        <input type="submit" value="registrar cadastro">
+        <input type="submit" value="registrar cadastro"><br><br>
+        <a href="home.php">Voltar para página inicial</a>
 
     </form>
 </body>

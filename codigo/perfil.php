@@ -10,6 +10,7 @@ require_once "conexao.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -23,20 +24,31 @@ require_once "conexao.php";
 
     $resultado = mysqli_stmt_get_result($comando);
     $idtutor = mysqli_fetch_array($resultado);
-
     ?>
+    <div class="container mt-5">
 
-    <h1>Meu perfil</h1>
+        <div class="card p-4 mx-auto text-center" style="max-widht: 450px;">
 
-    <P> <?php echo $idtutor['nome']; ?></P>
+            <h2 class="text-primary mb-4">Meu Perfil</h2>
 
-    <img src="imagem_tutor/<?php echo $idtutor['foto']; ?>" width="150">
+            <P> <?php echo $idtutor['nome']; ?></P>
 
-    <form action="salvar_foto.php" method="post" enctype="multipart/form-data">
-        <p>Escolha uma nova foto:</p>
-        <input type="file" name="foto" required>
-        <input type="submit" value="Trocar foto">
-    </form>
+            <img src="imagem_tutor/<?php echo $idtutor['foto']; ?>" width="150" height="150" class="rounded-circle mx-auto mb-3">
+
+            <h4><?php echo $idtutor['nome']; ?></h4>
+
+            <hr>
+
+            <form action="salvar_foto.php" method="post" enctype="multipart/form-data">
+                <p>Escolha uma nova foto:</p>
+                <input type="file" name="foto" class="form-control mb-3" required>
+                <input type="submit" value="Trocar foto" class="btn btn-primary w-100">
+            </form>
+            <a href="home.php" class="btn btn-secondary w-100 mt-3">
+                Voltar
+            </a>
+        </div>
+    </div>
 </body>
 
 </html>

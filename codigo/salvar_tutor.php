@@ -7,7 +7,6 @@ $telefone = $_POST['telefone'];
 $email = $_POST['email'];
 $senha = $_POST['senha'];
 $endereco = $_POST['endereco'];
-$foto = $_POST['foto'];
 
 $senha_nova = password_hash($senha, PASSWORD_DEFAULT);
 
@@ -18,13 +17,26 @@ $extensao = pathinfo($nome_arquivo, PATHINFO_EXTENSION);
 
 $novo_nome = uniqid() . "." . $extensao;
 
-$caminho_destino = "imagem_usuario/" . $novo_nome;
+$caminho_destino = "imagem_tutor/" . $novo_nome;
 
 move_uploaded_file($caminho_temporario, $caminho_destino);
 
-$sql = "INSERT INTO usuario (nome, apelido, email, senha, foto) VALUES ('$nome', '$apelido', '$email', '$senha_nova', '$novo_nome')";
+$sql = "INSERT INTO tutor (nome, cpf, telefone, email, senha, endereco, foto)
+        VALUES (?, ?, ?, ?, ?, ?, ?)";
+$comando = mysqli_prepare($conexao, $sql);
 
-mysqli_query($conexao, $sql);
+mysqli_stmt_bind_param(
+    $comando,
+    "sssssss",
+    $nome,
+    $cpf,
+    $telefone,
+    $email,
+    $senha_nova,
+    $endereco,
+    $novo_nome
+);
+
+mysqli_stmt_execute($comando);
 
 header("Location: index.php");
-?>

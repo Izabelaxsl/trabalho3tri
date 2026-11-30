@@ -10,8 +10,8 @@
 </head>
 <body>
     <a href="form_adocao.php">adotar</a> <br>
-    <a href="listar_adocao.php">Ver doaçoes</a> <br>
-    <a href="pes.php">Pesquisar usuários</a> <br>
+    <a href="lista_adocao.php">Ver doaçoes</a> <br>
+    <a href="perfil.php">meu perfil</a> <br>
     <a href="deslogar.php">Sair...</a>
 </body>
 </html>

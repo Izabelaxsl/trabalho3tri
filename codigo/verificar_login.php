@@ -29,9 +29,13 @@ if ($quantidade == 1) {
 
         header("Location: home.php");
         exit;
-
-} else {
+    } 
+    else {
     header("Location: index.php");
     exit;
-}}
-?>
+} 
+
+}else {
+    header("Location: index.php");
+    exit;
+} 

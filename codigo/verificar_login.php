@@ -1,6 +1,6 @@
 <?php
-require_once "conexao.php";
 session_start();
+require_once "conexao.php";
 
 $email = $_POST['email'];
 $senha = $_POST['senha'];
@@ -12,7 +12,6 @@ mysqli_stmt_bind_param($comando, "s", $email);
 mysqli_stmt_execute($comando);
 
 $resultado = mysqli_stmt_get_result($comando);
-
 $quantidade = mysqli_num_rows($resultado);
 
 if ($quantidade == 1) {
@@ -29,7 +28,10 @@ if ($quantidade == 1) {
         $_SESSION['foto'] = $tutor['foto'];
 
         header("Location: home.php");
-    } else {
-        header("Location: index.php");
-    }}
+        exit;
+
+} else {
+    header("Location: index.php");
+    exit;
+}}
 ?>

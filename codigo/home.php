@@ -14,9 +14,9 @@ require_once "verificar_sessao.php";
 <body class="bg-light">
     <div class="container mt-5">
         <div class="card p-4 mx-auto text-center" style="max-widht: 500px;">
-            <h1>class="text-primary mb-3">BEM VINDO!</h1>
+            <h1 class="text-primary mb-3">BEM VINDO!</h1>
             <p>O que deseja fazer?</p>
-            <a href="form_adocao.php" class="btn-primary mb-3">Adotar um animal</a>
+            <a href="form_adocao.php" class="btn btn-primary mb-3">Adotar um animal</a>
             <a href="lista_adocao.php" class="btn btn-success mb-3">Ver minhas adoções</a>
             <a href="perfil.php" class="btn btn-info text-white mb-3">Meu perfil</a>
             <a href="deslogar.php" class="btn btn-danger">Sair...</a>
